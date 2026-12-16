@@ -27,7 +27,7 @@ Guía práctica en formato *cookbook* para descubrir *hosts*, auditar servicios,
 
 ## Apéndices
 
-- [Apéndice A: Opciones de HTTP, HTTP pipelining y web crawling](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP%2C%20HTTP%20pipelining%20y%20web%20crawling.md)
+- [Apéndice A: Opciones de HTTP, HTTP pipelining y web crawling](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP,%20HTTP%20pipelining%20y%20web%20crawling.md)
 - [Apéndice B: Opciones de auditoría de contraseñas por fuerza bruta](16%20-%20Ap%C3%A9ndice%20B%20-%20Opciones%20de%20auditor%C3%ADa%20de%20contrase%C3%B1as%20por%20fuerza%20bruta.md)
 - [Apéndice C: Depuración de NSE](17%20-%20Ap%C3%A9ndice%20C%20-%20Depuraci%C3%B3n%20de%20NSE.md)
 - [Apéndice D: Opciones adicionales de salida](18%20-%20Ap%C3%A9ndice%20D%20-%20Opciones%20adicionales%20de%20salida.md)

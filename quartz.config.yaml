@@ -54,4 +54,4 @@ plugins:
   - source: "@quartz-community/tag-list"
     enabled: false
   - source: "@quartz-community/tag-page"
-    enabled: false
+    enabled: true

@@ -1,6 +1,6 @@
 # Apéndice B: Opciones de auditoría de contraseñas por fuerza bruta
 
-[← Apéndice A](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP%2C%20HTTP%20pipelining%20y%20web%20crawling.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice C →](17%20-%20Ap%C3%A9ndice%20C%20-%20Depuraci%C3%B3n%20de%20NSE.md)
+[← Apéndice A](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP,%20HTTP%20pipelining%20y%20web%20crawling.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice C →](17%20-%20Ap%C3%A9ndice%20C%20-%20Depuraci%C3%B3n%20de%20NSE.md)
 
 Este apéndice cubre las opciones de auditoría de contraseñas por fuerza bruta que admite NSE. Estas opciones de configuración a veces vienen definidas dentro de los propios *scripts*, por lo que es posible que no necesites ajustarlas para encontrar credenciales débiles. Sin embargo, para pruebas más exhaustivas, al menos necesitaremos trabajar con diccionarios personalizados, como se mostrará más adelante.
 
@@ -95,4 +95,4 @@ $ nmap --script <brute force script> --script-args brute.passonly=true
 
 ---
 
-[← Apéndice A](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP%2C%20HTTP%20pipelining%20y%20web%20crawling.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice C →](17%20-%20Ap%C3%A9ndice%20C%20-%20Depuraci%C3%B3n%20de%20NSE.md)
+[← Apéndice A](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP,%20HTTP%20pipelining%20y%20web%20crawling.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice C →](17%20-%20Ap%C3%A9ndice%20C%20-%20Depuraci%C3%B3n%20de%20NSE.md)

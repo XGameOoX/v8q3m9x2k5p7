@@ -1,6 +1,6 @@
 # Capítulo 14: Explotación de vulnerabilidades con NSE
 
-[← Capítulo 13](13%20-%20Cap%C3%ADtulo%2013%20-%20Escribiendo%20tus%20propios%20scripts%20NSE.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice A →](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP%2C%20HTTP%20pipelining%20y%20web%20crawling.md)
+[← Capítulo 13](13%20-%20Cap%C3%ADtulo%2013%20-%20Escribiendo%20tus%20propios%20scripts%20NSE.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice A →](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP,%20HTTP%20pipelining%20y%20web%20crawling.md)
 
 Aunque Nmap nunca ha pretendido convertirse en un *framework* de explotación, cuenta con varias características que lo convierten en una opción viable. El paralelismo transparente en las operaciones de E/S de red aporta velocidad y eficiencia. El prototipado rápido en Lua permite a quienes escriben *exploits* trabajar con protocolos o aplicaciones aprovechando las numerosas librerías del **Nmap Scripting Engine** (**NSE**) disponibles para ahorrar tiempo de desarrollo. Los scripts NSE estarán listos para ejecutarse en cualquier sistema capaz de ejecutar Nmap. Además, pueden ejecutarse contra rangos de red completos o grandes listas de objetivos, lo que los hace ideales para la detección de vulnerabilidades.
 
@@ -761,4 +761,4 @@ Escribir comprobaciones de vulnerabilidades a veces puede ser muy sencillo. Ante
 
 ---
 
-[← Capítulo 13](13%20-%20Cap%C3%ADtulo%2013%20-%20Escribiendo%20tus%20propios%20scripts%20NSE.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice A →](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP%2C%20HTTP%20pipelining%20y%20web%20crawling.md)
+[← Capítulo 13](13%20-%20Cap%C3%ADtulo%2013%20-%20Escribiendo%20tus%20propios%20scripts%20NSE.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Apéndice A →](15%20-%20Ap%C3%A9ndice%20A%20-%20Opciones%20de%20HTTP,%20HTTP%20pipelining%20y%20web%20crawling.md)

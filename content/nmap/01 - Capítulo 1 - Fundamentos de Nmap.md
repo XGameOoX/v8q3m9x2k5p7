@@ -1,6 +1,6 @@
 # Capítulo 1: Fundamentos de Nmap
 
-[← Prefacio](00a%20-%20Prefacio.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Capítulo 2 →](02%20-%20Cap%C3%ADtulo%202%20-%20Familiariz%C3%A1ndose%20con%20la%20familia%20de%20Nmap.md)
+[Índice general](00%20-%20%C3%8Dndice%20general.md) | [Capítulo 2 →](02%20-%20Cap%C3%ADtulo%202%20-%20Familiariz%C3%A1ndose%20con%20la%20familia%20de%20Nmap.md)
 
 **Network Mapper** (**Nmap**) fue publicado originalmente por *Gordon Lyon*, conocido en internet como *Fyodor*, en la célebre revista *Phrack Magazine Vol. 7 Issue 51* (<https://nmap.org/p51-11.html>). Todavía hoy se reconoce como una de las mejores herramientas de reconocimiento de redes y auditoría de seguridad en ciberseguridad. La primera versión pública se presentó como un escáner de puertos avanzado acompañado de un artículo que describía técnicas novedosas para el descubrimiento de puertos, pero desde entonces ha recorrido un largo camino y se ha convertido en mucho más. El propio proyecto Nmap evolucionó hasta convertirse en una familia de herramientas avanzadas de red que incluye proyectos destacados como Ncrack, Ncat, Nping, Zenmap y, integrado en el propio Nmap, el **Nmap Scripting Engine** (**NSE**). La descripción del propio Fyodor en el sitio web oficial es la siguiente:
 
@@ -936,4 +936,4 @@ $ nmap -p80 --script http-headers --script-args http-max-cache-size=0    -iR 0
 
 ---
 
-[← Prefacio](00a%20-%20Prefacio.md) | [Índice general](00%20-%20%C3%8Dndice%20general.md) | [Capítulo 2 →](02%20-%20Cap%C3%ADtulo%202%20-%20Familiariz%C3%A1ndose%20con%20la%20familia%20de%20Nmap.md)
+[Índice general](00%20-%20%C3%8Dndice%20general.md) | [Capítulo 2 →](02%20-%20Cap%C3%ADtulo%202%20-%20Familiariz%C3%A1ndose%20con%20la%20familia%20de%20Nmap.md)
