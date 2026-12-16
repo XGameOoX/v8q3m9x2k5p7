@@ -1,0 +1,62 @@
+name: Deploy Quartz site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: quartz
+        uses: quartz-community/action@v1
+        with:
+          directory: content
+          config: quartz.config.yaml
+          upload-pages-artifact: false
+      - name: Add robots.txt and noindex meta tag
+        shell: bash
+        env:
+          OUT: ${{ steps.quartz.outputs.output }}
+        run: |
+          set -euo pipefail
+          cp robots.txt "$OUT/robots.txt"
+          rm -f "$OUT/sitemap.xml" "$OUT/index.xml"
+          python3 - "$OUT" <<'PY'
+          import pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          tag = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />'
+          count = 0
+          for p in root.rglob("*.html"):
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              if 'name="robots"' not in text and "</head>" in text:
+                  p.write_text(text.replace("</head>", f"{tag}</head>", 1), encoding="utf-8")
+                  count += 1
+          print(f"Injected robots noindex meta tag into {count} HTML files.")
+          PY
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.quartz.outputs.output }}
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

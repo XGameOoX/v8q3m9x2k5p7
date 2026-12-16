@@ -1,0 +1,57 @@
+extends: default
+configuration:
+  pageTitle: "Docs"
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: false
+  prefetch: viewport
+  analytics: null
+  locale: es-ES
+  baseUrl: xgameoox.github.io/v8q3m9x2k5p7
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .git
+    - .github
+    - _GUIA_CONTINUACION_CAPITULOS.md
+    - LICENSE
+  contentIndex:
+    enableSiteMap: false
+    enableRSS: false
+plugins:
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: Tokyo Night
+      mode: both
+  - source: "@quartz-community/explorer"
+    enabled: true
+  - source: "@quartz-community/search"
+    enabled: true
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+  - source: "@quartz-community/darkmode"
+    enabled: true
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/created-modified-date"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/tag-list"
+    enabled: false
+  - source: "@quartz-community/tag-page"
+    enabled: false

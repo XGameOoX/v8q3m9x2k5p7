@@ -1,0 +1,16 @@
+---
+title: "Docs"
+---
+
+# Biblioteca de Estudio
+
+## Libros
+
+- **[Redes de Computadoras: Un Enfoque Descendente (8.ª ed.)](redes/00%20-%20%C3%8Dndice%20general.md)** — Kurose & Ross (`redes/`)
+- **[Nmap: Exploración de Redes y Auditoría de Seguridad (3.ª ed.)](nmap/00%20-%20%C3%8Dndice%20general.md)** — Paulino Calderón (`nmap/`)
+
+## Cursos
+
+- **[Introducción al Hacking](hacking/index.md)** — Módulos de introducción, conceptos básicos y reconocimiento (`hacking/`)
+- **[The Metasploit Framework Bootcamp](metasploit/00_Indice.md)** — INE Security (`metasploit/`)
+- **[eJPT (PTSv2)](ejpt/README.md)** — Apuntes, laboratorios, referencias y *cheat sheet* (`ejpt/`)
