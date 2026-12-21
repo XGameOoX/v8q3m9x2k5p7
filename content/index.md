@@ -14,3 +14,7 @@ title: "Docs"
 - **[Introducción al Hacking](hacking/index.md)** — Módulos de introducción, conceptos básicos y reconocimiento (`hacking/`)
 - **[The Metasploit Framework Bootcamp](metasploit/00_Indice.md)** — INE Security (`metasploit/`)
 - **[eJPT (PTSv2)](ejpt/README.md)** — Apuntes, laboratorios, referencias y *cheat sheet* (`ejpt/`)
+
+## Manuales y Referencia
+
+- **[Manuales de grep, sed y awk](grep_sed_awk/index.md)** — Páginas `man` completas traducidas al español técnico (`grep_sed_awk/`)
