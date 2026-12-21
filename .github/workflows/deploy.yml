@@ -27,7 +27,7 @@ jobs:
           directory: content
           config: quartz.config.yaml
           upload-pages-artifact: false
-      - name: Add robots.txt and noindex meta tag
+      - name: Add robots.txt, noindex meta tag, and PWA standalone support
         shell: bash
         env:
           OUT: ${{ steps.quartz.outputs.output }}
@@ -36,16 +36,100 @@ jobs:
           cp robots.txt "$OUT/robots.txt"
           rm -f "$OUT/sitemap.xml" "$OUT/index.xml"
           python3 - "$OUT" <<'PY'
-          import pathlib, sys
+          import json, pathlib, struct, sys, zlib
+
           root = pathlib.Path(sys.argv[1])
-          tag = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />'
+          base_path = "/v8q3m9x2k5p7"
+
+          def make_png(size: int) -> bytes:
+              bg = (0x1a, 0x1b, 0x26, 255)
+              accent = (0x7a, 0xa2, 0xf7, 255)
+              light = (0xc0, 0xca, 0xf5, 255)
+              pad = size // 6
+              inner = size // 4
+              rows = []
+              for y in range(size):
+                  row = bytearray([0])
+                  for x in range(size):
+                      if pad <= x < size - pad and pad <= y < size - pad:
+                          if inner <= x < size - inner and inner <= y < size - inner and (y - inner) % max(1, size // 12) < max(1, size // 36):
+                              row.extend(light)
+                          elif x < pad + max(2, size // 24) or x >= size - pad - max(2, size // 24) or y < pad + max(2, size // 24) or y >= size - pad - max(2, size // 24):
+                              row.extend(accent)
+                          else:
+                              row.extend(bg)
+                      else:
+                          row.extend(bg)
+                  rows.append(bytes(row))
+              raw = b"".join(rows)
+              def chunk(tag: bytes, data: bytes) -> bytes:
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+              ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+
+          (root / "icon-192.png").write_bytes(make_png(192))
+          (root / "icon-512.png").write_bytes(make_png(512))
+
+          manifest = {
+              "name": "Docs - Biblioteca de Estudio",
+              "short_name": "Docs",
+              "start_url": f"{base_path}/",
+              "scope": f"{base_path}/",
+              "display": "standalone",
+              "background_color": "#1a1b26",
+              "theme_color": "#1a1b26",
+              "icons": [
+                  {
+                      "src": f"{base_path}/icon-192.png",
+                      "sizes": "192x192",
+                      "type": "image/png",
+                      "purpose": "any maskable",
+                  },
+                  {
+                      "src": f"{base_path}/icon-512.png",
+                      "sizes": "512x512",
+                      "type": "image/png",
+                      "purpose": "any maskable",
+                  },
+              ],
+          }
+          (root / "manifest.webmanifest").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+
+          sw_js = (
+              'self.addEventListener("install", () => self.skipWaiting());\n'
+              'self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));\n'
+              'self.addEventListener("fetch", () => {});\n'
+          )
+          (root / "sw.js").write_text(sw_js, encoding="utf-8")
+
+          noindex_tag = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />'
+          pwa_tags = (
+              f'<link rel="manifest" href="{base_path}/manifest.webmanifest" />'
+              '<meta name="theme-color" content="#1a1b26" />'
+              '<meta name="mobile-web-app-capable" content="yes" />'
+              '<meta name="apple-mobile-web-app-capable" content="yes" />'
+              '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />'
+              '<meta name="apple-mobile-web-app-title" content="Docs" />'
+              f'<link rel="apple-touch-icon" href="{base_path}/icon-192.png" />'
+              f'<script>if("serviceWorker"in navigator){{navigator.serviceWorker.register("{base_path}/sw.js",{{scope:"{base_path}/"}}).catch(()=>{{}});}}</script>'
+          )
+
           count = 0
           for p in root.rglob("*.html"):
               text = p.read_text(encoding="utf-8", errors="ignore")
-              if 'name="robots"' not in text and "</head>" in text:
-                  p.write_text(text.replace("</head>", f"{tag}</head>", 1), encoding="utf-8")
+              if "</head>" not in text:
+                  continue
+              inject = ""
+              if 'name="robots"' not in text:
+                  inject += noindex_tag
+              if 'rel="manifest"' not in text:
+                  inject += pwa_tags
+              if inject:
+                  p.write_text(text.replace("</head>", f"{inject}</head>", 1), encoding="utf-8")
                   count += 1
-          print(f"Injected robots noindex meta tag into {count} HTML files.")
+          print(f"Injected robots noindex and PWA standalone tags into {count} HTML files.")
           PY
       - uses: actions/upload-pages-artifact@v5
         with:
