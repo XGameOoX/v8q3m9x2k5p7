@@ -8,6 +8,7 @@ title: "Docs"
 
 - **[Redes de Computadoras: Un Enfoque Descendente (8.ª ed.)](redes/00%20-%20%C3%8Dndice%20general.md)** — Kurose & Ross (`redes/`)
 - **[Nmap: Exploración de Redes y Auditoría de Seguridad (3.ª ed.)](nmap/00%20-%20%C3%8Dndice%20general.md)** — Paulino Calderón (`nmap/`)
+- **[Red Hat RHCSA 10 Cert Guide: EX200](rhcsa/00%20-%20%C3%8Dndice%20General.md)** — Sander van Vugt (`rhcsa/`)
 
 ## Cursos
 
