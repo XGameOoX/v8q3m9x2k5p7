@@ -13,10 +13,6 @@ tags:
 
 # Red Hat RHCSA 10 Cert Guide: EX200 — Índice General
 
-> [!info] Acerca de esta edición
-> Edición de estudio de *Red Hat RHCSA 10 Cert Guide: EX200* (Sander van Vugt, 2026) traducida al español técnico profesional.
-> Incluye los 27 capítulos técnicos, 4 exámenes de práctica, respuestas enlazadas pregunta por pregunta (`Apéndice A`), tablas de memoria (`Apéndices C y D`), plan de estudio interactivo (`Apéndice E`), glosario técnico enlazado y las 31 figuras técnicas en `assets/`.
-
 ## Parte 01 - Tareas Básicas de Administración del Sistema
 
 - [Capítulo 1: Instalar Red Hat Enterprise Linux](Parte%2001%20-%20Tareas%20B%C3%A1sicas%20de%20Administraci%C3%B3n%20del%20Sistema/01%20-%20Instalar%20Red%20Hat%20Enterprise%20Linux.md)
