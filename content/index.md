@@ -16,3 +16,4 @@ title: "Docs"
 ## Manuales y Referencia
 
 - **[Manuales de grep, sed y awk](grep_sed_awk/index.md)** — Páginas `man` completas traducidas al español técnico (`grep_sed_awk/`)
+- **[Manuales man de Linux (ES)](manuales_man_es/index.md)** — 30 páginas `man` de Linux (secciones 1, 5, 7 y 8) traducidas al español técnico (`manuales_man_es/`)
